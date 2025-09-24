@@ -1,0 +1,111 @@
+#include <iostream>
+#include <string>
+#include <cstdlib>
+#include <ctime>
+#include <iomanip>
+#include <cmath>
+#include <sstream>
+using namespace std;
+
+int main()
+{
+    srand(time(0));
+    string name, address, phone, dronenumber;
+    float weight, distance, deliverycost, deliverytime;
+    int urgency, base = 10;
+    cout << "Enter your full name:" << endl;
+    getline(cin, name);
+
+    cout << "Enter your address:" << endl;
+    getline(cin, address);
+
+    cout << "Enter your phone number(Ex: 60XXXXXXXXX):" << endl;
+    getline(cin, phone);
+
+    while (true){
+        cout << "Enter your parcel weight in kg (Ex: 10.001kg, maximum 25kg):" << endl;
+        cin >> weight;
+
+        if(cin.fail()){
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Wrong input！Key in number" << endl;
+        }
+        else if (weight >= 0 && weight <= 25)
+        {
+        break;
+        }
+        else{
+        cout << "You can only delivery a parcel not more than 25kg" << endl;
+    }
+    }
+
+    while (true){
+        cout << "Enter your delivery distance in km (Ex: 10.001km, maximum 30km):" << endl;
+        cin >> distance;
+        if (cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Wrong input! Key in number" << endl;
+        }
+        else if (weight >= 0 && distance <= 30){
+        break;
+        }
+        else{
+        cout << "You can only delivery a parcel not more than 30km" << endl;
+        }
+    }
+
+    while (true){
+        cout << "Choose your urgency (Type number, 1:Standard, 2:Express)" << endl;
+        cin >> urgency;
+
+        if (cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Wrong input! Choose between 1 and 2" << endl;
+        }
+        else if (urgency == 1 || urgency == 2)
+        {
+            break;
+        }
+        else
+            cout << "Invalid choice! Please choose 1 or 2." << endl;
+        
+    }
+
+    if (urgency == 1)
+    {
+        deliverycost = base + (weight * 1.5) + (distance * 0.25);
+        deliverytime = distance / 40;
+    }
+    else
+    {
+        deliverycost = base + (weight * 2.25) + (distance * 0.5);
+        deliverytime = distance / 60;
+    }
+
+    int hours = (int)deliverytime;
+    int minutes = (int)round((deliverytime - hours) * 60);
+    if (minutes == 60) { hours++; minutes = 0; }
+
+    string prefix = "DPS";
+    int number = rand() % 999 + 1;
+    stringstream ss;
+    ss << prefix << "-" << setw(3) << setfill('0') << number;
+    dronenumber = ss.str();
+
+    cout << "Name: " << name << endl;
+    cout << "Address: " << address << endl;
+    cout << "Phone Number: " << phone << endl;
+    cout << fixed << setprecision(3);
+    cout << "Parcel Weight: " << weight << "kg" << endl;
+    cout << "Parcel Distance: " << distance << "km" << endl;
+    cout << "Drone number: " << dronenumber << endl;
+    cout << "Delivery mode: " << (urgency == 1 ? "Standard" : "Express") << endl;
+    cout << fixed << setprecision(2);
+    cout << "Delivery time: " << hours << "hr" << minutes << "min" << endl;
+    cout << "Delivery cost: RM" << deliverycost << endl;
+
+    return 0;
+}
